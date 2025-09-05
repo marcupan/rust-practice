@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "kv_node",
+    "kv_client",
+]
+resolver = "2"

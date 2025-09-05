@@ -1,0 +1,13 @@
+How to Run
+
+Get a CHIP-8 ROM: Download a CHIP-8 game ROM file (usually with extensions .ch8, .c8, or no extension). You can find many public domain ROMs online (e.g., search for "chip8 public domain roms"). A common test ROM is IBM Logo.ch8 or games like PONG, TETRIS, INVADERS. Place the ROM file (e.g., PONG.ch8) in the root of your project directory (chip8_emulator/).
+Compile and Run:
+Bash
+
+cargo run --release -- PONG.ch8
+# Replace PONG.ch8 with the actual filename of your ROM
+# Using --release is recommended for performance
+Interact:
+An emulator window should appear.
+Use the keyboard keys corresponding to the CHIP-8 layout (1-4, Q-R, A-F, Z-V) to play the game.
+Press ESC to close the emulator.

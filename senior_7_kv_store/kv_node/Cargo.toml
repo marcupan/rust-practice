@@ -1,0 +1,10 @@
+[package]
+name = "kv_node"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Tokio for async networking and runtime
+tokio = { version = "1", features = ["full"] }
+# For basic command line argument parsing hint (or use clap for real app)
+# No extra dependency needed for std::env::args

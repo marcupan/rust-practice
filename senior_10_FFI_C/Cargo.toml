@@ -1,0 +1,10 @@
+[package]
+name = "ffi_example"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# libc = "0.2" # Розкоментуйте, якщо потрібні типи з libc
+
+[build-dependencies]
+cc = "1.0" # Перевірте останню версію

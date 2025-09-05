@@ -1,0 +1,81 @@
+# Init
+----
+# Create the main directory
+mkdir simple_kv_store
+cd simple_kv_store
+
+# Create the workspace Cargo.toml
+cat << EOF > Cargo.toml
+[workspace]
+members = [
+    "kv_node",
+    "kv_client",
+]
+resolver = "2"
+EOF
+
+# Create the node crate
+cargo new kv_node
+# Create the client crate
+cargo new kv_client
+----
+----
+
+
+
+How to Run
+----
+Build:
+
+Bash
+
+cd simple_kv_store
+cargo build --release
+Executables will be in target/release/.
+
+Run Nodes: Open multiple terminals.
+
+Terminal 1 (Node 1):
+Bash
+
+./target/release/kv_node 7878 7879 127.0.0.1:7979 127.0.0.1:8079
+# Listens for clients on 7878, peers on 7879
+# Knows about peers listening on 7979 and 8079
+Terminal 2 (Node 2):
+Bash
+
+./target/release/kv_node 7978 7979 127.0.0.1:7879 127.0.0.1:8079
+# Listens for clients on 7978, peers on 7979
+# Knows about peers listening on 7879 and 8079
+Terminal 3 (Node 3):
+Bash
+
+./target/release/kv_node 8078 8079 127.0.0.1:7879 127.0.0.1:7979
+# Listens for clients on 8078, peers on 8079
+# Knows about peers listening on 7879 and 7979
+(Ensure the peer ports listed match the peer ports other nodes are actually listening on)
+Run Client: Open another terminal.
+
+Set a value (connecting to Node 1):
+Bash
+
+./target/release/kv_client 127.0.0.1:7878 set mykey "hello distributed world"
+# Output: Server Response: OK
+# Check Node 1 logs: Shows SET and replication attempts.
+# Check Node 2 & 3 logs: Should show "Replicated via peer..."
+Get the value (connecting to Node 2):
+Bash
+
+./target/release/kv_client 127.0.0.1:7978 get mykey
+# Output: Server Response: OK hello distributed world
+Get the value (connecting to Node 3):
+Bash
+
+./target/release/kv_client 127.0.0.1:8078 get mykey
+# Output: Server Response: OK hello distributed world
+Get a non-existent key (connecting to Node 1):
+Bash
+
+./target/release/kv_client 127.0.0.1:7878 get anotherkey
+# Output: Server Response: ERR Key not found
+----

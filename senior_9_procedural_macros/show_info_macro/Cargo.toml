@@ -1,0 +1,16 @@
+[package]
+name = "show_info_macro"
+version = "0.1.0"
+edition = "2021"
+
+# Вказуємо, що це крейт процедурного макросу
+[lib]
+proc-macro = true
+
+[dependencies]
+# syn - для парсингу Rust коду в синтаксичне дерево
+syn = { version = "2.0", features = ["full"] } # "full" для зручності, можна вказати конкретні фічі
+# quote - для перетворення синтаксичного дерева назад у Rust код (TokenStream)
+quote = "1.0"
+# proc-macro2 - використовується syn і quote, але іноді корисно вказати явно
+proc-macro2 = "1.0"

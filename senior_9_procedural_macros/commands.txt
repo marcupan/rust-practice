@@ -1,0 +1,43 @@
+# Init
+# Створюємо кореневу директорію
+mkdir proc_macro_example
+cd proc_macro_example
+
+# Створюємо Cargo.toml для workspace
+cat << EOF > Cargo.toml
+[workspace]
+members = [
+    "show_info_macro",
+    "usage_example",
+]
+resolver = "2"
+EOF
+
+# Створюємо крейт для макросу
+cargo new show_info_macro
+# Створюємо крейт для прикладу використання
+cargo new usage_example
+
+
+# Run
+Як запустити
+
+Перебуваючи в кореневій директорії proc_macro_example:
+Скомпілюйте та запустіть приклад:
+Bash
+
+cargo run -p usage_example
+# `-p usage_example` вказує cargo запустити саме цей крейт з workspace
+Очікуваний вивід:
+
+--- Calling show_info for Point ---
+Інформація для Struct 'Point':
+  - Field: x
+  - Field: y
+  - Field: label
+
+--- Calling show_info for Container<Point> ---
+Інформація для Struct 'Container':
+  - Field: id
+  - Field: content
+  - Field: description

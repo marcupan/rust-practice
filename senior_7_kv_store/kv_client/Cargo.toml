@@ -1,0 +1,8 @@
+[package]
+name = "kv_client"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Tokio for async networking
+tokio = { version = "1", features = ["full"] }

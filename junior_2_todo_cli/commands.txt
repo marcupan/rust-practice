@@ -1,0 +1,18 @@
+Скомпілюйте та запустіть:
+cargo build (тільки скомпілювати)
+Тепер ви можете запускати програму з підкаталогу target/debug/:
+Bash
+
+./target/debug/todo_cli add "Купити молоко"
+./target/debug/todo_cli add "Вивчити Rust"
+./target/debug/todo_cli list
+./target/debug/todo_cli done 1
+./target/debug/todo_cli list
+./target/debug/todo_cli remove 2
+./target/debug/todo_cli list
+Або використовуйте cargo run для компіляції та запуску однією командою, передаючи аргументи після --:
+Bash
+
+cargo run -- add "Зателефонувати мамі"
+cargo run -- list
+cargo run -- done 1

@@ -1,0 +1,23 @@
+# Додаємо залежність для компіляції C коду в build.rs
+cargo add cc --build
+# Залежність libc не є строго необхідною для простих типів,
+# але може бути корисною для складніших сценаріїв.
+# cargo add libc
+
+
+[build.rs] Compiled C code into libmath_utils.a
+   Compiling ffi_example v0.1.0 (/path/to/ffi_example)
+    Finished dev [unoptimized + debuginfo] target(s) in Xs
+     Running `target/debug/ffi_example`
+[Rust] Виклик add_integers(5, 8)...
+[Rust] Результат з C: 13
+---
+[Rust] Виклик print_message("Привіт з Rust до C!")...
+C Library says: Привіт з Rust до C!
+[Rust] Повернулися з print_message.
+---
+[Rust] Виклик print_message(NULL)...
+C Library says: C Library received a NULL message.
+[Rust] Повернулися з print_message (NULL call).
+---
+[Rust] Приклад FFI завершено.

@@ -1,0 +1,15 @@
+[package]
+name = "simple_server"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+# Axum - сучасний, ергономічний веб-фреймворк
+axum = "0.7" # Перевірте останню версію axum на crates.io
+# Tokio - асинхронний рантайм для Rust
+# Потрібні функції: rt-multi-thread (для запуску сервера), macros (для #[tokio::main])
+tokio = { version = "1", features = ["full"] } # "full" вмикає все необхідне
+# Tower - бібліотека сервісів, яку використовує Axum (неявно, але іноді потрібна явно)
+# tower = "0.4" # Може знадобитися для деяких просунутих функцій, але не для цього прикладу

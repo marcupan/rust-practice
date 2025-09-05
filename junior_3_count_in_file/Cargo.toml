@@ -1,0 +1,13 @@
+[package]
+name = "todo_cli"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+# Додаємо serde для серіалізації (збереження) та десеріалізації (завантаження) даних
+# Функція "derive" дозволяє автоматично генерувати код для трейтів Serialize/Deserialize
+serde = { version = "1.0", features = ["derive"] }
+# Додаємо serde_json для роботи з форматом JSON
+serde_json = "1.0"

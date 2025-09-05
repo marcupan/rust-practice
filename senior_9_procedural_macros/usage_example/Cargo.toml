@@ -1,0 +1,8 @@
+[package]
+name = "usage_example"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Вказуємо шлях до нашого локального крейту з макросом
+show_info_macro = { path = "../show_info_macro" }
